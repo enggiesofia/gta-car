@@ -1,13 +1,3 @@
-/*
- * GTACAR - animasi halaman
- *  - Lenis                 : smooth scroll
- *  - GSAP + ScrollTrigger  : judul muncul per kata, gambar mobil muncul satu per satu
- *  - Motion                : animasi masuk + hover untuk card
- *  - Navbar floating pill  : mengecil jadi logo saat scroll, melebar lagi saat di-hover
- *
- * Kalau library gagal dimuat (offline / CDN diblokir), class "js" dicabut dari <html>
- * dan semua konten tampil normal tanpa animasi.
- */
 (() => {
     'use strict';
 
@@ -29,10 +19,6 @@
     G.registerPlugin(ST);
     ST.config({ ignoreMobileResize: true });
 
-
-    /* ---------------------------------------------------------------
-       1. Lenis - smooth scroll
-       --------------------------------------------------------------- */
     let lenis = null;
 
     if (LenisCls) {
@@ -42,19 +28,14 @@
             smoothWheel: true
         });
 
-        // sinkronkan Lenis dengan ScrollTrigger
         lenis.on('scroll', ST.update);
         G.ticker.add((time) => lenis.raf(time * 1000));
         G.ticker.lagSmoothing(0);
 
-        // area yang punya scroll sendiri jangan diambil alih Lenis
-        document.querySelectorAll('.modal, textarea').forEach((el) => {
-            el.setAttribute('data-lenis-prevent', '');
-        });
+        document.querySelectorAll('.modal, textarea').forEach((el) => el.setAttribute('data-lenis-prevent', ''));
         document.addEventListener('show.bs.modal', () => lenis.stop());
         document.addEventListener('hidden.bs.modal', () => lenis.start());
 
-        // link anchor (#id) ikut scroll halus
         document.addEventListener('click', (e) => {
             const a = e.target.closest && e.target.closest('a[href^="#"]');
             if (!a) return;
@@ -67,10 +48,6 @@
         });
     }
 
-
-    /* ---------------------------------------------------------------
-       2. Navbar floating pill
-       --------------------------------------------------------------- */
     function initNav() {
         const nav = document.querySelector('.site-nav');
         if (!nav) return;
@@ -86,7 +63,7 @@
         let hovered = false;
         let focused = false;
         let menuOpen = false;
-        let pinned = false;      // dibuka lewat tap (layar sentuh)
+        let pinned = false;
         let pinY = 0;
         let lastType = 'mouse';
         let wFull = 0;
@@ -98,10 +75,7 @@
             G.set(nav, { clearProps: 'width' });
             wFull = nav.getBoundingClientRect().width;
             const cs = getComputedStyle(container);
-            wMini = Math.ceil(
-                brand.offsetWidth +
-                parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + 2
-            );
+            wMini = Math.ceil(brand.offsetWidth + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + 2);
             if (compact) G.set(nav, { width: wMini });
         };
 
@@ -131,7 +105,6 @@
             }
         };
 
-        // scroll
         const onScroll = () => {
             const y = window.scrollY;
             scrolled = y > THRESHOLD;
@@ -140,7 +113,6 @@
         };
         window.addEventListener('scroll', onScroll, { passive: true });
 
-        // hover (mouse / pen). Layar sentuh: tap untuk melebarkan
         nav.addEventListener('pointerenter', (e) => {
             lastType = e.pointerType;
             if (e.pointerType === 'touch') return;
@@ -164,7 +136,6 @@
             }
         }, true);
 
-        // keyboard
         nav.addEventListener('focusin', (e) => {
             if (e.target.matches && e.target.matches(':focus-visible')) {
                 focused = true;
@@ -178,7 +149,6 @@
             }
         });
 
-        // menu mobile terbuka -> navbar jangan mengecil
         if (collapseEl) {
             collapseEl.addEventListener('show.bs.collapse', () => {
                 menuOpen = true;
@@ -205,7 +175,6 @@
             document.fonts.ready.then(() => { measure(); apply(true); });
         }
 
-        // masuk dari atas saat halaman dibuka
         G.from(nav, {
             y: -44,
             autoAlpha: 0,
@@ -218,10 +187,6 @@
         initLiquid(nav);
     }
 
-
-    /* ---------------------------------------------------------------
-       3. Liquid glass di menu navbar (blob kaca yang ikut hover / tekan)
-       --------------------------------------------------------------- */
     function initLiquid(nav) {
         const list = nav.querySelector('.navbar-nav');
         if (!list) return;
@@ -229,12 +194,12 @@
         const links = Array.from(list.querySelectorAll('.nav-link'));
         if (!links.length) return;
 
-        // tandai halaman aktif
-        const here = location.pathname.replace(/\/index\.php$/, '/').replace(/\/$/, '') || '/';
+        const normalize = (p) => p.replace(/\/index\.php$/, '/').replace(/\/$/, '') || '/';
+        const here = normalize(location.pathname);
+
         links.forEach((a) => {
-            let p = '';
-            try { p = new URL(a.href, location.href).pathname; } catch (e) { return; }
-            p = p.replace(/\/index\.php$/, '/').replace(/\/$/, '') || '/';
+            let p;
+            try { p = normalize(new URL(a.href, location.href).pathname); } catch (e) { return; }
             if (p === here) {
                 a.classList.add('is-current');
                 a.setAttribute('aria-current', 'page');
@@ -268,7 +233,7 @@
             G.to(blob, { autoAlpha: 0, scale: 0.85, scaleX: 0.85, scaleY: 0.85, duration: 0.3, ease: 'power2.out', overwrite: 'auto' });
         };
 
-        const squish = () => G.to(blob, { scaleX: 1.12, scaleY: 0.84, duration: 0.18, ease: 'power2.out', overwrite: 'auto' });
+        const squish  = () => G.to(blob, { scaleX: 1.12, scaleY: 0.84, duration: 0.18, ease: 'power2.out', overwrite: 'auto' });
         const release = () => G.to(blob, { scaleX: 1, scaleY: 1, duration: 1, ease: 'elastic.out(1.1, 0.35)', overwrite: 'auto' });
 
         list.addEventListener('pointerover', (e) => {
@@ -287,7 +252,6 @@
             list.addEventListener(ev, () => { if (visible) release(); });
         });
 
-        // keyboard
         list.addEventListener('focusin', (e) => {
             const a = e.target.closest('.nav-link');
             if (a && a.matches(':focus-visible')) moveTo(a);
@@ -297,32 +261,20 @@
         });
     }
 
-
-    /* ---------------------------------------------------------------
-       4. Hero - teks masuk saat halaman dibuka
-       --------------------------------------------------------------- */
     function initHero() {
         const hero = document.querySelector('.hero');
         if (!hero) return;
 
-        const rise = hero.querySelectorAll('.badge, p');
-        const btn = hero.querySelectorAll('.btn');
-
-        G.fromTo(rise,
+        G.fromTo(hero.querySelectorAll('.badge, p'),
             { y: 22, opacity: 0 },
             { y: 0, opacity: 1, duration: 0.9, ease: 'expo.out', stagger: 0.12, delay: 0.65, clearProps: 'transform' }
         );
-        // tombol cuma fade (transform-nya dipakai efek tekan di CSS)
-        G.fromTo(btn,
+        G.fromTo(hero.querySelectorAll('.btn'),
             { opacity: 0 },
             { opacity: 1, duration: 0.9, ease: 'power2.out', delay: 0.95 }
         );
     }
 
-
-    /* ---------------------------------------------------------------
-       5. GSAP + ScrollTrigger - judul muncul per kata
-       --------------------------------------------------------------- */
     function splitWords(el) {
         const label = el.textContent.replace(/\s+/g, ' ').trim();
         const words = [];
@@ -360,13 +312,12 @@
     }
 
     function initHeadings() {
-        const heads = document.querySelectorAll('main h1, main h2, .admin-title');
-
-        heads.forEach((h) => {
+        document.querySelectorAll('main h1, main h2, .admin-title').forEach((h) => {
             if (h.hasAttribute('data-no-split')) {
                 h.classList.add('is-split');
                 return;
             }
+
             const words = splitWords(h);
             if (!words.length) {
                 h.classList.add('is-split');
@@ -376,33 +327,21 @@
             G.set(words, { yPercent: 118, rotate: 5, transformOrigin: '0% 100%' });
             h.classList.add('is-split');
 
-            const inHero = !!h.closest('.hero');
-
             G.to(words, {
                 yPercent: 0,
                 rotate: 0,
                 duration: 1,
                 ease: 'expo.out',
                 stagger: 0.08,
-                delay: inHero ? 0.25 : 0,
-                scrollTrigger: {
-                    trigger: h,
-                    start: 'top 90%',
-                    once: true
-                }
+                delay: h.closest('.hero') ? 0.25 : 0,
+                scrollTrigger: { trigger: h, start: 'top 90%', once: true }
             });
         });
     }
 
-
-    /* ---------------------------------------------------------------
-       6. GSAP + ScrollTrigger - gambar mobil muncul satu per satu
-       --------------------------------------------------------------- */
     function initImages() {
         const imgs = Array.from(document.querySelectorAll('main .car-card img, main img.rounded-4'));
         if (!imgs.length) return;
-
-        const done = (img) => img.classList.add('is-revealed');
 
         ST.batch(imgs, {
             start: 'top 92%',
@@ -419,8 +358,8 @@
                         ease: 'expo.out',
                         stagger: 0.14,
                         delay: 0.1,
-                        onComplete: function () {
-                            batch.forEach(done);
+                        onComplete: () => {
+                            batch.forEach((img) => img.classList.add('is-revealed'));
                             G.set(batch, { clearProps: 'clipPath,filter' });
                         }
                     }
@@ -429,10 +368,6 @@
         });
     }
 
-
-    /* ---------------------------------------------------------------
-       7. Motion - card masuk + hover
-       --------------------------------------------------------------- */
     function initCards() {
         const cards = Array.from(document.querySelectorAll('main .card, main .stat'));
         if (!cards.length) return;
@@ -444,7 +379,6 @@
 
         const { animate, inView, hover } = M;
 
-        // card yang muncul bersamaan diberi jeda bertahap
         let queue = 0;
         let queueTimer = null;
 
@@ -460,32 +394,25 @@
                 { duration: 0.85, delay, ease: [0.22, 1, 0.36, 1] }
             );
             Promise.resolve(a.finished || a).then(() => el.classList.add('is-in'));
-            // tidak mengembalikan fungsi -> hanya sekali jalan
         }, { amount: 0.15 });
 
-        // hover: card terangkat sedikit, gambar zoom halus
-        if (hover) {
-            const hoverable = cards.filter((c) => c.matches('.car-card, .stat-card'));
-            hoverable.forEach((card) => {
-                const img = card.querySelector('img');
+        if (!hover) return;
 
-                hover(card, () => {
-                    animate(card, { y: -10, scale: 1.02 }, { type: 'spring', stiffness: 320, damping: 20 });
-                    if (img) animate(img, { scale: 1.09 }, { duration: 0.8, ease: [0.22, 1, 0.36, 1] });
+        cards.filter((c) => c.matches('.car-card, .stat-card')).forEach((card) => {
+            const img = card.querySelector('img');
 
-                    return () => {
-                        animate(card, { y: 0, scale: 1 }, { type: 'spring', stiffness: 240, damping: 24 });
-                        if (img) animate(img, { scale: 1 }, { duration: 0.7, ease: [0.22, 1, 0.36, 1] });
-                    };
-                });
+            hover(card, () => {
+                animate(card, { y: -10, scale: 1.02 }, { type: 'spring', stiffness: 320, damping: 20 });
+                if (img) animate(img, { scale: 1.09 }, { duration: 0.8, ease: [0.22, 1, 0.36, 1] });
+
+                return () => {
+                    animate(card, { y: 0, scale: 1 }, { type: 'spring', stiffness: 240, damping: 24 });
+                    if (img) animate(img, { scale: 1 }, { duration: 0.7, ease: [0.22, 1, 0.36, 1] });
+                };
             });
-        }
+        });
     }
 
-
-    /* ---------------------------------------------------------------
-       8. Efek kilau yang mengikuti pointer di tombol
-       --------------------------------------------------------------- */
     document.addEventListener('pointermove', (e) => {
         const b = e.target.closest && e.target.closest('.btn');
         if (!b) return;
@@ -494,10 +421,6 @@
         b.style.setProperty('--my', (e.clientY - r.top) + 'px');
     }, { passive: true });
 
-
-    /* ---------------------------------------------------------------
-       Jalankan
-       --------------------------------------------------------------- */
     initNav();
     initHero();
     initHeadings();
