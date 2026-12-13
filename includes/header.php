@@ -38,7 +38,6 @@ $root_prefix = $is_admin_area ? '../' : '';
                     <?php if (!$is_admin_user): ?>
                         <a class="nav-link" href="<?= $root_prefix ?>history.php">Booking Saya</a>
                     <?php endif; ?>
-                    <a class="nav-link" href="<?= $root_prefix ?>akun.php">Akun Saya</a>
                     <?php if ($is_admin_user): ?>
                         <a class="nav-link" href="<?= $root_prefix ?>admin/index.php">Admin Panel</a>
                     <?php endif; ?>
