@@ -2,14 +2,14 @@
 if (session_status() === PHP_SESSION_NONE) session_start();
 
 if (!function_exists('e')) {
-    function e($value): string
+    function e(mixed $value): string
     {
         return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
     }
 }
 
 if (!function_exists('rupiah')) {
-    function rupiah($value): string
+    function rupiah(mixed $value): string
     {
         return 'Rp ' . number_format((float) $value, 0, ',', '.');
     }
