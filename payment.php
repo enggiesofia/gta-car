@@ -23,7 +23,6 @@ $st->execute([$id, $_SESSION['user']['id_user']]);
 $b = $st->fetch();
 if (!$b) exit('Booking tidak ditemukan.');
 
-// Cek dulu apakah tagihan sebelumnya sudah dibayar
 $cek = $pdo->prepare("SELECT * FROM payment WHERE id_booking=? AND status_transaksi='pending'");
 $cek->execute([$id]);
 foreach ($cek->fetchAll() as $old) sinkron_pembayaran($pdo, $old);
@@ -55,7 +54,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-// Waktu booking diambil dari id booking (format B + yymmddHHMMSS + acak)
 $waktuBooking = null;
 if (preg_match('/^[A-Z](\d{12})/', (string)$b['id_booking'], $mm)) {
     $d = DateTime::createFromFormat('ymdHis', $mm[1], new DateTimeZone('Asia/Jakarta'));
@@ -64,33 +62,6 @@ if (preg_match('/^[A-Z](\d{12})/', (string)$b['id_booking'], $mm)) {
 
 $page_title = 'Pembayaran';
 require 'includes/header.php'; ?>
-<style>
-.trx-box { background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .08);
-    border-radius: 16px; padding: 8px 22px; text-align: left; margin: 20px 0 18px; }
-.trx-box h3 { font-size: 1.15rem; font-weight: 700; margin: 14px 0 6px; }
-.trx-row { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, .08); }
-.trx-row:last-child { border-bottom: 0; }
-.trx-row span:first-child { opacity: .7; }
-.trx-row span:last-child { text-align: right; font-weight: 600; }
-.metode-dd > summary { list-style: none; cursor: pointer; }
-.metode-dd > summary::-webkit-details-marker { display: none; }
-.metode-dd .chev { display: inline-block; width: 9px; height: 9px; margin-left: 12px; margin-bottom: 3px;
-    border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
-    transform: rotate(45deg); transition: transform .2s; }
-.metode-dd[open] .chev { transform: rotate(-135deg); margin-bottom: 0; margin-top: 3px; }
-.metode-list { padding: 12px 0 4px; border-bottom: 1px solid rgba(255, 255, 255, .08); }
-.metode-opt { display: block; margin-bottom: 10px; cursor: pointer; }
-.metode-opt input { position: absolute; opacity: 0; pointer-events: none; }
-.metode-opt .kotak { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 14px;
-    border: 1px solid rgba(255, 255, 255, .12); background: rgba(255, 255, 255, .04); transition: .15s; }
-.metode-opt:hover .kotak { background: rgba(255, 255, 255, .08); }
-.metode-opt .titik { width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .45); flex: none; }
-.metode-opt input:checked + .kotak { border-color: #f9a8d4; background: rgba(249, 168, 212, .12); }
-.metode-opt input:checked + .kotak .titik { border-color: #f9a8d4; background: radial-gradient(#f9a8d4 45%, transparent 50%); }
-.metode-opt .nama { font-weight: 600; display: block; text-align: left; }
-.metode-opt .ket { font-size: .85rem; opacity: .65; display: block; text-align: left; font-weight: 400; }
-</style>
 <div class="card form-card">
     <div class="card-body p-4">
         <h2 class="fw-bold text-center">Pembayaran</h2>

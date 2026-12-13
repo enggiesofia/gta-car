@@ -1,5 +1,5 @@
 <?php
-// Webhook Midtrans. Isi di dashboard: Settings > Payment > Notification URL (hanya setelah di-hosting)
+
 require 'config.php';
 require 'includes/functions.php';
 require 'includes/midtrans.php';

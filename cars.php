@@ -1,4 +1,3 @@
-
 <?php
 require 'config.php';
 require 'includes/functions.php';
@@ -28,9 +27,7 @@ $st = $pdo->prepare($sql);
 $st->execute($args);
 $cars = $st->fetchAll();
 
-$brands = $pdo->query(
-    "SELECT DISTINCT brand FROM mobil ORDER BY brand"
-)->fetchAll(PDO::FETCH_COLUMN);
+$brands = $pdo->query("SELECT DISTINCT brand FROM mobil ORDER BY brand")->fetchAll(PDO::FETCH_COLUMN);
 
 require 'includes/header.php';
 ?>
@@ -40,21 +37,14 @@ require 'includes/header.php';
 
 <form class="row g-2 mb-4">
     <div class="col-md-6">
-        <input
-            class="form-control"
-            name="q"
-            value="<?= e($q) ?>"
-            placeholder="Cari nama atau kategori mobil"
-        >
+        <input class="form-control" name="q" value="<?= e($q) ?>" placeholder="Cari nama atau kategori mobil">
     </div>
 
     <div class="col-md-4">
         <select class="form-select" name="brand">
             <option value="">Semua brand</option>
-
             <?php foreach ($brands as $b): ?>
-                <option value="<?= e($b) ?>"
-                    <?= $brand === $b ? 'selected' : '' ?>>
+                <option value="<?= e($b) ?>" <?= $brand === $b ? 'selected' : '' ?>>
                     <?= e($b) ?>
                 </option>
             <?php endforeach; ?>
@@ -67,22 +57,15 @@ require 'includes/header.php';
 </form>
 
 <div class="row g-4">
-
     <?php foreach ($cars as $c): ?>
-
         <?php
-        // Menyesuaikan path foto dari database
         $image = trim($c['image'] ?? '');
-
-        if ($image !== '' &&
-            strpos($image, 'uploads/mobil/') !== 0) {
+        if ($image !== '' && strpos($image, 'uploads/mobil/') !== 0) {
             $image = 'uploads/mobil/' . $image;
         }
         ?>
-
         <div class="col-md-4">
             <div class="card car-card">
-
                 <img
                     src="<?= e($image) ?>"
                     alt="<?= e($c['nama_mobil']) ?>"
@@ -90,40 +73,25 @@ require 'includes/header.php';
                 >
 
                 <div class="card-body">
-
                     <div class="small muted">
-                        <?= e($c['brand']) ?>
-                        • <?= e($c['kategori']) ?>
-                        • <?= e($c['tahun']) ?>
+                        <?= e($c['brand']) ?> • <?= e($c['kategori']) ?> • <?= e($c['tahun']) ?>
                     </div>
 
-                    <h5 class="fw-bold">
-                        <?= e($c['nama_mobil']) ?>
-                    </h5>
+                    <h5 class="fw-bold"><?= e($c['nama_mobil']) ?></h5>
 
-                    <div class="price">
-                        <?= rupiah($c['harga_perhari']) ?> / hari
-                    </div>
+                    <div class="price"><?= rupiah($c['harga_perhari']) ?> / hari</div>
 
-                    <a
-                        class="btn btn-dark w-100 mt-3"
-                        href="car.php?id=<?= e($c['id_mobil']) ?>"
-                    >
+                    <a class="btn btn-dark w-100 mt-3" href="car.php?id=<?= e($c['id_mobil']) ?>">
                         Detail & Booking
                     </a>
-
                 </div>
             </div>
         </div>
-
     <?php endforeach; ?>
-
 </div>
 
 <?php if (!$cars): ?>
-    <div class="alert alert-info mt-3">
-        Mobil tidak ditemukan.
-    </div>
+    <div class="alert alert-info mt-3">Mobil tidak ditemukan.</div>
 <?php endif; ?>
 
 <?php require 'includes/footer.php'; ?>

@@ -1,0 +1,83 @@
+.trx-icon {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 34px;
+    font-weight: 700;
+    margin: 0 auto 14px;
+}
+.trx-icon.ok { background: rgba(74, 222, 128, .15); color: #4ade80; }
+.trx-icon.bad { background: rgba(248, 113, 113, .15); color: #f87171; }
+.trx-icon.wait { background: rgba(251, 191, 36, .15); color: #fbbf24; }
+
+.trx-box {
+    background: rgba(255, 255, 255, .05);
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 16px;
+    padding: 8px 22px;
+    text-align: left;
+    margin: 20px 0 18px;
+}
+.trx-icon ~ .trx-box { margin-top: 22px; }
+.trx-box h3 { font-size: 1.15rem; font-weight: 700; margin: 14px 0 6px; }
+
+.trx-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 13px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+.trx-row:last-child { border-bottom: 0; }
+.trx-row span:first-child { opacity: .7; }
+.trx-row span:last-child { text-align: right; font-weight: 600; }
+.trx-row .ok { color: #4ade80; }
+.trx-row .bad { color: #f87171; }
+.trx-row .wait { color: #fbbf24; }
+
+.metode-dd > summary { list-style: none; cursor: pointer; }
+.metode-dd > summary::-webkit-details-marker { display: none; }
+.metode-dd .chev {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    margin-left: 12px;
+    margin-bottom: 3px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform .2s;
+}
+.metode-dd[open] .chev { transform: rotate(-135deg); margin-bottom: 0; margin-top: 3px; }
+.metode-list { padding: 12px 0 4px; border-bottom: 1px solid rgba(255, 255, 255, .08); }
+
+.metode-opt { display: block; margin-bottom: 10px; cursor: pointer; }
+.metode-opt input { position: absolute; opacity: 0; pointer-events: none; }
+.metode-opt .kotak {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, .12);
+    background: rgba(255, 255, 255, .04);
+    transition: .15s;
+}
+.metode-opt:hover .kotak { background: rgba(255, 255, 255, .08); }
+.metode-opt .titik {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, .45);
+    flex: none;
+}
+.metode-opt input:checked + .kotak { border-color: #f9a8d4; background: rgba(249, 168, 212, .12); }
+.metode-opt input:checked + .kotak .titik {
+    border-color: #f9a8d4;
+    background: radial-gradient(#f9a8d4 45%, transparent 50%);
+}
+.metode-opt .nama { font-weight: 600; display: block; text-align: left; }
+.metode-opt .ket { font-size: .85rem; opacity: .65; display: block; text-align: left; font-weight: 400; }

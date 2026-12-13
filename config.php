@@ -38,6 +38,4 @@ define('MIDTRANS_PRODUCTION', false);
 define('GOOGLE_CLIENT_ID', getenv('GOOGLE_CLIENT_ID') ?: '517842862814-c7g6b1nfhjia9o2t0ogmdf7vqof47ehd.apps.googleusercontent.com');
 define('GOOGLE_CLIENT_SECRET', getenv('GOOGLE_CLIENT_SECRET') ?: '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');
 define('GOOGLE_REDIRECT_URI', 'http://localhost/gta_car/google_callback.php');
-// Alamat dasar website. Kosongkan di localhost (terdeteksi otomatis), isi kalau sudah hosting,
-// contoh: https://domainmu.com
 define('APP_URL', getenv('APP_URL') ?: '');
