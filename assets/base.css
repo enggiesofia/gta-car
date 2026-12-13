@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #17181c;
+    --ink: #f4f1ec;
+    --muted: #b1aca4;
+
+    --maroon: #8c1f3f;
+    --maroon-light: #c2476c;
+    --pink: #f0b4c3;
+
+    --glass: rgba(255, 255, 255, .08);
+    --glass-strong: rgba(255, 255, 255, .13);
+    --glass-border: rgba(255, 255, 255, .18);
+    --glass-shadow: 0 18px 50px rgba(0, 0, 0, .35);
+    --blur: blur(22px) saturate(140%);
+
+    --success: #8fd6b0;
+    --danger: #ff9aa6;
+
+    --radius: 24px;
+    --radius-sm: 14px;
+    --font: 'Urbanist', system-ui, sans-serif;
+
+    --bs-body-font-family: var(--font);
+    --bs-body-color: var(--ink);
+    --bs-body-bg: transparent;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+
+a, button, .btn, .nav-link, .navbar-toggler { -webkit-tap-highlight-color: transparent; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--font);
+    color: var(--ink);
+    line-height: 1.6;
+    background-color: var(--bg);
+    background-image:
+        radial-gradient(60vw 50vh at 85% 8%, rgba(140, 31, 63, .5), transparent 70%),
+        radial-gradient(55vw 55vh at 8% 20%, rgba(96, 120, 150, .34), transparent 70%),
+        radial-gradient(70vw 50vh at 60% 100%, rgba(110, 28, 52, .4), transparent 70%);
+    background-attachment: fixed;
+    overflow-x: clip;
+}
+
+a {
+    color: var(--pink);
+    text-decoration: none;
+    transition: color .2s ease;
+}
+a:hover { color: #fff; }
+
+h1, h2, h3, h4, h5, .admin-title {
+    font-family: var(--font);
+    font-weight: 700;
+    letter-spacing: -.035em;
+    color: var(--ink);
+}
+
+.fw-bold { font-weight: 700 !important; }
+.muted, .text-muted { color: var(--muted) !important; }
+.eyebrow, .text-gold, .text-warning { color: var(--pink) !important; }
+
+.text-uppercase {
+    font-size: .78rem;
+    letter-spacing: .08em;
+}
+
+.site-nav,
+.site-footer,
+.card,
+.table-wrap {
+    background: var(--glass);
+    -webkit-backdrop-filter: var(--blur);
+    backdrop-filter: var(--blur);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+}
+
+html.js main :is(h1, h2, .admin-title):not(.is-split) { visibility: hidden; }
+
+.w {
+    display: inline-block;
+    vertical-align: top;
+    overflow: hidden;
+    padding: .1em .06em .16em;
+    margin: -.1em -.06em -.16em;
+}
+.w-in {
+    display: inline-block;
+    will-change: transform;
+}
+
+html.js main :is(.card, .stat):not(.is-in) { opacity: 0; }
+
+html.js main .car-card img:not(.is-revealed),
+html.js main img.rounded-4:not(.is-revealed) {
+    clip-path: inset(0% 0% 100% 0%);
+}
+
+html.js .hero :is(.badge, p, .btn) { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}

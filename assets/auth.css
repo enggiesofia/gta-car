@@ -1,0 +1,37 @@
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 22px 0 18px;
+    color: var(--muted);
+    font-size: .85rem;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+}
+.auth-divider::before,
+.auth-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--glass-border);
+}
+
+.btn-google {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding-top: .72rem;
+    padding-bottom: .72rem;
+    background: var(--glass) !important;
+    border: 1px solid var(--glass-border) !important;
+    color: var(--ink) !important;
+    backdrop-filter: var(--blur);
+    -webkit-backdrop-filter: var(--blur);
+}
+.btn-google:hover {
+    background: var(--glass-strong) !important;
+    border-color: var(--maroon-light) !important;
+    color: #fff !important;
+}
+.btn-google .g-logo { flex: none; }

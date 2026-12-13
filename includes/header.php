@@ -10,7 +10,9 @@ $root_prefix = $is_admin_area ? '../' : '';
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($page_title ?? 'GTACar') ?> | GTACAR</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="<?= $root_prefix ?>assets/style.css?v=<?= @filemtime(__DIR__ . '/../assets/style.css') ?>" rel="stylesheet">
+    <?php foreach (['base', 'navbar', 'components', 'hero', 'admin', 'auth'] as $css): ?>
+    <link href="<?= $root_prefix ?>assets/<?= $css ?>.css?v=<?= @filemtime(__DIR__ . '/../assets/' . $css . '.css') ?>" rel="stylesheet">
+    <?php endforeach; ?>
     <script>
         document.documentElement.classList.add('js');
         setTimeout(function () {

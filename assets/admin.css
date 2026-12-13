@@ -1,0 +1,37 @@
+.stat-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 22px;
+}
+.stat-number {
+    font-size: 1.9rem;
+    font-weight: 700;
+    letter-spacing: -.03em;
+    color: var(--pink);
+}
+
+.admin-title { letter-spacing: -.04em; }
+
+.admin-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0 25px;
+}
+.admin-nav a {
+    padding: 9px 16px;
+    border: 1px solid var(--glass-border);
+    border-radius: 999px;
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    font-size: .9rem;
+    font-weight: 500;
+    color: #ddd7cf;
+}
+.admin-nav a:hover,
+.admin-nav a.active {
+    border-color: var(--maroon-light);
+    background: rgba(140, 31, 63, .5);
+    color: #fff;
+}

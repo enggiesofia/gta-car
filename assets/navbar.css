@@ -1,0 +1,154 @@
+.site-nav {
+    position: sticky;
+    top: 14px;
+    z-index: 100;
+    width: min(1180px, calc(100% - 24px));
+    margin: 14px auto 0;
+    padding: 8px 0;
+    border-radius: 32px;
+    overflow: hidden;
+    background: rgba(30, 31, 37, .46);
+    box-shadow:
+        0 14px 40px rgba(0, 0, 0, .34),
+        inset 0 1px 0 rgba(255, 255, 255, .22),
+        inset 0 -1px 0 rgba(255, 255, 255, .04);
+    transition: background .45s ease, box-shadow .45s ease, border-color .45s ease;
+}
+
+.site-nav .container {
+    width: 100%;
+    max-width: none;
+    padding-left: 24px;
+    padding-right: 24px;
+    flex-wrap: nowrap;
+}
+.site-nav.menu-open .container { flex-wrap: wrap; }
+
+.site-nav.is-compact {
+    background: rgba(23, 24, 28, .66);
+    box-shadow:
+        0 12px 34px rgba(0, 0, 0, .45),
+        inset 0 1px 0 rgba(255, 255, 255, .2);
+    cursor: pointer;
+}
+
+.navbar-brand {
+    margin-right: 0;
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: .02em;
+    white-space: nowrap;
+    color: var(--ink) !important;
+}
+.navbar-brand span { color: var(--maroon-light); }
+
+.site-nav .navbar-collapse { flex-shrink: 0; }
+.site-nav .navbar-nav {
+    position: relative;
+    white-space: nowrap;
+}
+
+.nav-link {
+    position: relative;
+    z-index: 1;
+    padding: .5rem .9rem !important;
+    border-radius: 999px;
+    font-size: .95rem;
+    font-weight: 500;
+    color: #d8d3cb !important;
+    background: transparent !important;
+    transition: color .25s ease, transform .55s cubic-bezier(.34, 1.7, .5, 1);
+}
+.nav-link:hover,
+.nav-link:focus,
+.nav-link:active {
+    color: #fff !important;
+    background: transparent !important;
+}
+.nav-link:active { transform: scale(.94); transition-duration: .12s; }
+
+.nav-link.is-current {
+    color: #fff !important;
+    background: rgba(140, 31, 63, .38) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), inset 0 0 0 1px rgba(194, 71, 108, .35);
+}
+
+.nav-liquid {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    pointer-events: none;
+    border-radius: 999px;
+    background:
+        radial-gradient(120% 150% at 28% -10%, rgba(255, 255, 255, .34), rgba(255, 255, 255, 0) 55%),
+        linear-gradient(180deg, rgba(255, 255, 255, .13), rgba(255, 255, 255, .035));
+    border: 1px solid rgba(255, 255, 255, .26);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, .6),
+        inset 0 -9px 16px -8px rgba(240, 180, 195, .32),
+        0 6px 16px rgba(0, 0, 0, .22);
+    -webkit-backdrop-filter: blur(6px) saturate(190%) brightness(1.18);
+    backdrop-filter: blur(6px) saturate(190%) brightness(1.18);
+    will-change: transform, width, height;
+}
+
+html:not(.js) .nav-link:hover {
+    background: linear-gradient(180deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .05)) !important;
+}
+
+.user-chip {
+    max-width: 130px;
+    padding: 0 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: .88rem;
+    color: var(--pink);
+}
+
+.navbar-toggler {
+    border-color: var(--glass-border);
+    transition: transform .5s cubic-bezier(.34, 1.7, .5, 1), box-shadow .2s ease;
+}
+.navbar-toggler:active { transform: scale(.88); transition-duration: .1s; }
+.navbar-toggler:focus { box-shadow: 0 0 0 .15rem rgba(194, 71, 108, .35); }
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .nav-link { padding: .5rem .65rem !important; font-size: .9rem; }
+    .site-nav .container { padding-left: 20px; padding-right: 20px; }
+}
+
+.page-shell {
+    min-height: 72vh;
+    padding-top: 34px !important;
+    padding-bottom: 54px !important;
+}
+
+.site-footer {
+    width: min(1180px, calc(100% - 24px));
+    margin: 0 auto 14px;
+    padding: 20px 0 !important;
+    border-radius: 20px;
+    box-shadow: none;
+    font-size: .88rem;
+    color: var(--muted);
+}
+.site-footer .container { gap: 10px; }
+
+@media (max-width: 767.98px) {
+    .page-shell { padding-top: 24px !important; }
+
+    .site-nav {
+        top: 10px;
+        width: calc(100% - 16px);
+        margin-top: 10px;
+        padding: 8px 0;
+        border-radius: 28px;
+    }
+    .site-nav .container { padding-left: 20px; padding-right: 20px; }
+    .site-nav .navbar-nav { padding: 8px 0 4px; }
+    .site-nav .nav-link { padding: .65rem 1rem !important; }
+    .site-nav .btn { margin: 6px 0 4px; }
+
+    .site-footer { width: calc(100% - 16px); }
+}
