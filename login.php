@@ -4,11 +4,7 @@ require_once 'includes/functions.php';
 require_once 'includes/google.php';
 
 if (is_logged_in()) {
-    if (($_SESSION['user']['role'] ?? '') === 'admin') {
-        redirect('admin/index.php');
-    } else {
-        redirect('index.php');
-    }
+    redirect(($_SESSION['user']['role'] ?? '') === 'admin' ? 'admin/index.php' : 'index.php');
 }
 
 $error = '';
@@ -16,45 +12,41 @@ $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     verify_csrf();
 
-    $email = trim($_POST['email'] ?? '');
+    $email    = trim($_POST['email'] ?? '');
     $password = $_POST['password'] ?? '';
 
-    $cari = $pdo->prepare("SELECT * FROM users WHERE email = ? LIMIT 1");
+    $cari = $pdo->prepare('SELECT * FROM users WHERE email = ? LIMIT 1');
     $cari->execute([$email]);
     $user = $cari->fetch(PDO::FETCH_ASSOC);
 
     $legacy = $user && password_get_info($user['password'])['algo'] === null;
-    $cocok = $user && ($legacy ? hash_equals((string)$user['password'], (string)$password)
-                               : password_verify((string)$password, $user['password']));
+    $cocok  = $user && ($legacy
+        ? hash_equals((string) $user['password'], (string) $password)
+        : password_verify((string) $password, $user['password']));
 
     if ($cocok) {
         if ($legacy) {
-            $pdo->prepare("UPDATE users SET password = ? WHERE id_user = ?")
-                ->execute([password_hash((string)$password, PASSWORD_DEFAULT), $user['id_user']]);
+            $pdo->prepare('UPDATE users SET password = ? WHERE id_user = ?')
+                ->execute([password_hash((string) $password, PASSWORD_DEFAULT), $user['id_user']]);
         }
 
         session_regenerate_id(true);
 
         $_SESSION['user'] = [
-            'id_user' => $user['id_user'],
+            'id_user'   => $user['id_user'],
             'nama_user' => $user['nama_user'],
-            'email' => $user['email'],
-            'role' => $user['role']
+            'email'     => $user['email'],
+            'role'      => $user['role'],
         ];
 
-        flash('Login berhasil. Selamat datang!');
-
-        if ($user['role'] === 'admin') {
-            redirect('admin/index.php');
-        } else {
-            redirect('index.php');
-        }
-    } else {
-        $error = 'Email atau password salah!';
+        redirect($user['role'] === 'admin' ? 'admin/index.php' : 'index.php');
     }
+
+    $error = 'Email atau password salah!';
 }
 
 $page_title = 'Login';
+$extra_css  = ['auth'];
 require_once 'includes/header.php';
 ?>
 
@@ -63,9 +55,7 @@ require_once 'includes/header.php';
         <h2 class="fw-bold">Selamat datang</h2>
         <p class="muted">Masuk ke akun GTACAR kamu.</p>
 
-        <?php if ($error): ?>
-            <div class="alert alert-danger"><?= e($error) ?></div>
-        <?php endif; ?>
+        <?php if ($error): ?><div class="alert alert-danger"><?= e($error) ?></div><?php endif; ?>
 
         <form method="POST" action="login.php">
             <?= csrf_field() ?>
@@ -81,10 +71,7 @@ require_once 'includes/header.php';
 
         <?= tombol_google() ?>
 
-        <p class="mt-3 mb-0">
-            Belum punya akun?
-            <a href="register.php">Daftar</a>
-        </p>
+        <p class="mt-3 mb-0">Belum punya akun? <a href="register.php">Daftar</a></p>
     </div>
 </div>
 
