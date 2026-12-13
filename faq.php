@@ -17,8 +17,6 @@ $faq = [
         'Silakan hubungi admin untuk mendapatkan bantuan terkait pembatalan pemesanan dan proses pengembalian dana jika diperlukan.',
     'Kenapa saya belum bisa memberikan ulasan?' =>
         'Ulasan hanya dapat diberikan oleh pengguna yang sudah pernah melakukan penyewaan mobil tersebut. Setiap pengguna hanya dapat memberikan satu ulasan untuk setiap mobil.',
-    'Bagaimana cara mengganti password akun?' =>
-        'Kamu dapat mengakses pengaturan akun melalui menu profil jika fitur pengaturan akun sudah tersedia.',
 ];
 
 require 'includes/header.php';

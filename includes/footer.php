@@ -42,7 +42,6 @@
     margin: 0;
 }
 
-/* INFORMASI PERUSAHAAN */
 
 .site-footer .footer-company {
     align-self: center;
@@ -67,7 +66,6 @@
     margin: 0;
 }
 
-/* GARIS PEMISAH */
 
 .site-footer .footer-divider {
     height: 1px;
@@ -75,7 +73,6 @@
     margin-bottom: 25px;
 }
 
-/* KOLOM NAVIGASI */
 
 .site-footer .footer-columns {
     display: grid;
@@ -107,7 +104,6 @@
     transform: translateX(3px);
 }
 
-/* BAGIAN COPYRIGHT */
 
 .site-footer .footer-bottom {
     display: flex;
@@ -125,7 +121,6 @@
     margin: 0;
 }
 
-/* RESPONSIVE */
 
 @media (max-width: 768px) {
     .site-footer {
@@ -163,7 +158,7 @@
 <footer class="site-footer">
     <div class="container footer-wrapper">
 
-        <!-- BAGIAN ATAS -->
+
         <div class="footer-top">
 
             <div class="footer-intro">
@@ -186,13 +181,11 @@
 
         <div class="footer-divider"></div>
 
-        <!-- NAVIGASI -->
         <div class="footer-columns">
 
             <div class="footer-column">
                 <h4>Explore</h4>
                 <a href="/gta_car/index.php">Beranda</a>
-                <a href="/gta_car/akun.php">Akun Saya</a>
             </div>
 
             <div class="footer-column">
@@ -207,14 +200,9 @@
                 <a href="/gta_car/ketentuan.php">Informasi</a>
             </div>
 
-            <div class="footer-column">
-                <h4>Connect</h4>
-                <a href="/gta_car/akun.php">Akun Saya</a>
-            </div>
 
         </div>
 
-        <!-- COPYRIGHT -->
         <div class="footer-bottom">
             <p>© <?= date('Y') ?> GTA CAR. All rights reserved.</p>
             <p>Made with care.</p>
@@ -223,7 +211,6 @@
     </div>
 </footer>
 
-<!-- JAVASCRIPT -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
