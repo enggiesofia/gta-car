@@ -135,6 +135,23 @@ html:not(.js) .nav-link:hover {
 }
 .site-footer .container { gap: 10px; }
 
+.site-nav:not(.is-compact) { overflow: visible; }
+.user-menu .dropdown-menu {
+    background: rgba(20, 20, 24, .95);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 16px;
+    padding: .4rem;
+    min-width: 11rem;
+}
+.user-menu .dropdown-item {
+    color: #f1f1f1;
+    border-radius: 10px;
+    padding: .55rem .9rem;
+}
+.user-menu .dropdown-item:hover { background: rgba(255, 255, 255, .1); }
+.user-menu .dropdown-item.text-danger { color: #ff6b6b !important; }
+
 @media (max-width: 767.98px) {
     .page-shell { padding-top: 24px !important; }
 

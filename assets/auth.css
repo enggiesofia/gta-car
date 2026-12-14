@@ -35,3 +35,18 @@
     color: #fff !important;
 }
 .btn-google .g-logo { flex: none; }
+
+#ganti-password,
+#hapus-akun {
+    display: none;
+    flex: 0 0 100%;
+    max-width: 640px;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+}
+.row:not(:has(#hapus-akun:target)) > #ganti-password,
+.row:has(#hapus-akun:target) > #hapus-akun,
+.row:not(:has(#ganti-password)) > #hapus-akun {
+    display: block;
+}

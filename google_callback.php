@@ -48,7 +48,7 @@ if (!$user) {
     } else {
         $id = make_id('U');
         // password acak: akun Google masuk lewat Google, bukan password
-        $pdo->prepare("INSERT INTO users (id_user,nama_user,email,password,no_hp_user,role,google_id,email_verified) VALUES (?,?,?,?,?,'pelanggan',?,true)")
+        $pdo->prepare("INSERT INTO users (id_user,nama_user,email,password,no_hp_user,role,google_id,email_verified,daftar_via) VALUES (?,?,?,?,?,'pelanggan',?,true,'google')")
             ->execute([$id, $nama, $email, password_hash(bin2hex(random_bytes(16)), PASSWORD_DEFAULT), '-', $sub]);
         $st = $pdo->prepare("SELECT * FROM users WHERE id_user=?");
         $st->execute([$id]);
@@ -59,6 +59,7 @@ if (!$user) {
 session_regenerate_id(true);
 $_SESSION['user'] = [
     'id_user' => $user['id_user'], 'nama_user' => $user['nama_user'],
+    'via' => $user['daftar_via'] ?? 'manual',
     'email' => $user['email'], 'role' => $user['role'],
 ];
 flash('Login berhasil. Selamat datang!');

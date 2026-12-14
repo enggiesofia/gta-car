@@ -41,7 +41,15 @@ $root_prefix = $is_admin_area ? '../' : '';
                     <?php if ($is_admin_user): ?>
                         <a class="nav-link" href="<?= $root_prefix ?>admin/index.php">Admin Panel</a>
                     <?php endif; ?>
-                    <span class="navbar-text user-chip"><?= e($_SESSION['user']['nama_user']) ?></span>
+                    <div class="nav-item dropdown user-menu">
+                    <a class="nav-link user-chip dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><?= e($_SESSION['user']['nama_user']) ?></a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <?php if (($_SESSION['user']['via'] ?? 'manual') !== 'google'): ?>
+                        <li><a class="dropdown-item" href="<?= $root_prefix ?>akun.php#ganti-password">Ganti password</a></li>
+                        <?php endif; ?>
+                        <li><a class="dropdown-item text-danger" href="<?= $root_prefix ?>akun.php#hapus-akun">Hapus akun</a></li>
+                    </ul>
+                </div>
                     <a class="btn btn-outline-gold btn-sm ms-lg-2" href="<?= $root_prefix ?>logout.php">Keluar</a>
                 <?php else: ?>
                     <a class="nav-link" href="<?= $root_prefix ?>login.php">Login</a>

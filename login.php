@@ -58,6 +58,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $_SESSION['user'] = [
             'id_user' => $user['id_user'],
+            'via' => $user['daftar_via'] ?? 'manual',
             'nama_user' => $user['nama_user'],
             'email' => $user['email'],
             'role' => $user['role']
