@@ -6,6 +6,7 @@
             <a href="<?= $root_prefix ?? '' ?>index.php">Beranda</a>
             <a href="<?= $root_prefix ?? '' ?>cars.php">Daftar Mobil</a>
             <a href="<?= $root_prefix ?? '' ?>faq.php">FAQ</a>
+            <a href="<?= $root_prefix ?? '' ?>ketentuan.php">Informasi</a>
             <a href="https://wa.me/6282232843445" target="_blank" rel="noopener">WhatsApp</a>
         </nav>
         <span class="footer-copy">© <?= date('Y') ?> GTACAR</span>

@@ -39,18 +39,17 @@ $syarat = [
 require_once __DIR__ . '/includes/header.php';
 ?>
 
-<h1 class="fw-bold">Cara Rental</h1>
+<h1 class="fw-bold mb-3">Cara Rental</h1>
 
-<div class="row g-3 mb-5">
-    <?php foreach ($langkah as $i => [$judul, $isi]): ?>
-        <div class="col-md-4">
-            <div class="stat">
-                <div class="price fs-3"><?= $i + 1 ?></div>
-                <h5 class="fw-bold"><?= e($judul) ?></h5>
-                <p class="mb-0 muted"><?= e($isi) ?></p>
-            </div>
-        </div>
-    <?php endforeach; ?>
+<div class="table-wrap mb-5">
+    <ol class="mb-0 ps-3">
+        <?php foreach ($langkah as [$judul, $isi]): ?>
+            <li class="mb-2">
+                <b><?= e($judul) ?>.</b>
+                <span class="muted"><?= e($isi) ?></span>
+            </li>
+        <?php endforeach; ?>
+    </ol>
 </div>
 
 <h2 class="fw-bold">Ketentuan Rental</h2>
