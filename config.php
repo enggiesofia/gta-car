@@ -11,8 +11,8 @@ if (session_status() === PHP_SESSION_NONE) {
 $DB_HOST = getenv('DB_HOST') ?: 'aws-1-ap-southeast-1.pooler.supabase.com';
 $DB_PORT = getenv('DB_PORT') ?: '5432';
 $DB_NAME = getenv('DB_NAME') ?: 'postgres';
-$DB_USER = getenv('DB_USER') ?: 'postgres.iswgujruttzzjqadhpqc';
-$DB_PASS = getenv('DB_PASS') ?: 'Minhyung12.';
+$DB_USER = getenv('DB_USER') ?: 'postgres.wyvkjbtsprpeyyzgxmvo';
+$DB_PASS = getenv('DB_PASS') ?: 'Enggieaja15.';
 $DB_SSL  = getenv('DB_SSLMODE') ?: 'require';
 
 try {
@@ -43,6 +43,6 @@ define('APP_URL', getenv('APP_URL') ?: '');
 
 define('SMTP_HOST', getenv('SMTP_HOST') ?: 'smtp.gmail.com');
 define('SMTP_PORT', getenv('SMTP_PORT') ?: '587');
-define('SMTP_USER', getenv('SMTP_USER') ?: '');
-define('SMTP_PASS', getenv('SMTP_PASS') ?: '');
+define('SMTP_USER', getenv('SMTP_USER') ?: 'enggie150606@gmail.com');
+define('SMTP_PASS', getenv('SMTP_PASS') ?: 'fzsq tduz hgpp xewl');
 define('SMTP_FROM_NAME', getenv('SMTP_FROM_NAME') ?: 'GTACAR');
