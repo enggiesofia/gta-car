@@ -1,8 +1,5 @@
--- Jalankan sekali di Supabase: SQL Editor > New query > tempel > Run
 ALTER TABLE users ADD COLUMN IF NOT EXISTS email_verified BOOLEAN NOT NULL DEFAULT false;
 
--- Akun Google (emailnya sudah diverifikasi Google) dan admin langsung dianggap terverifikasi.
--- Pelanggan lama yang daftar manual akan diminta verifikasi kode saat login berikutnya.
 UPDATE users SET email_verified = true WHERE google_id IS NOT NULL OR role = 'admin';
 
 CREATE TABLE IF NOT EXISTS verifikasi_email (
