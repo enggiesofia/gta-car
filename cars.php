@@ -21,9 +21,8 @@ if (!isset($sort_options[$sort])) {
 }
 
 // Rating rata-rata dari tabel review (kolom rating berformat '4/5')
-$sql = "SELECT m.*,
-               AVG(NULLIF(split_part(r.rating, '/', 1), '')::int) AS avg_rating,
-               COUNT(r.id_review) AS jumlah_review
+$sql = "SELECT m.*, AVG(NULLIF(split_part(r.rating, '/', 1), '')::int) AS avg_rating,
+COUNT(r.id_review) AS jumlah_review
         FROM mobil m
         LEFT JOIN review r ON r.id_mobil = m.id_mobil
         WHERE m.status='available'";

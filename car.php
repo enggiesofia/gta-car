@@ -37,25 +37,6 @@ $reviewsQuery = $pdo->prepare("
 $reviewsQuery->execute([$c['id_mobil']]);
 $reviews = $reviewsQuery->fetchAll();
 
-$can_review = false;
-$already_reviewed = false;
-
-if (is_logged_in()) {
-    $user_id = $_SESSION['user']['id_user'];
-
-    $check = $pdo->prepare("
-        SELECT COUNT(*) FROM booking
-        WHERE id_user = ? AND id_mobil = ?
-        AND status IN ('menunggu', 'dikonfirmasi', 'berlangsung', 'selesai')
-    ");
-    $check->execute([$user_id, $c['id_mobil']]);
-    $can_review = $check->fetchColumn() > 0;
-
-    $check = $pdo->prepare("SELECT COUNT(*) FROM review WHERE id_user = ? AND id_mobil = ?");
-    $check->execute([$user_id, $c['id_mobil']]);
-    $already_reviewed = $check->fetchColumn() > 0;
-}
-
 require 'includes/header.php';
 ?>
 
@@ -140,22 +121,9 @@ require 'includes/header.php';
     <?php endif; ?>
 
     <?php if (is_logged_in()): ?>
-        <?php if ($can_review && !$already_reviewed): ?>
-            <a class="btn btn-outline-dark mt-2" href="review.php?id=<?= urlencode($c['id_mobil']) ?>">
-                Tulis ulasan
-            </a>
-        <?php elseif ($already_reviewed): ?>
-            <div class="alert alert-info mt-3">
-                Kamu sudah memberikan ulasan untuk mobil ini.
-            </div>
-        <?php else: ?>
-            <div class="alert alert-secondary mt-3">
-                Ulasan hanya dapat diberikan oleh pelanggan yang telah menyelesaikan penyewaan mobil ini.
-            </div>
-        <?php endif; ?>
-    <?php else: ?>
-        <div class="alert alert-secondary mt-3">
-            Login dan selesaikan penyewaan untuk memberikan ulasan.
+            <?php else: ?>
+        <div class="card border-0 mb-3">
+            <div class="card-body muted">Belum ada ulasan untuk mobil ini.</div>
         </div>
     <?php endif; ?>
 </div>

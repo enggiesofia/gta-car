@@ -1,0 +1,29 @@
+.footer-min {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px 28px;
+}
+.footer-brand {
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: #fff;
+}
+.footer-brand span { color: #ed91ad; }
+.footer-links {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+.footer-links a {
+    color: rgba(255, 255, 255, .7);
+    text-decoration: none;
+    font-size: .95rem;
+    transition: color .2s;
+}
+.footer-links a:hover { color: #ed91ad; }
+.footer-copy {
+    color: rgba(255, 255, 255, .5);
+    font-size: .85rem;
+}

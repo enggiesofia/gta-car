@@ -18,8 +18,7 @@ if (!$car) {
 
 $st = $pdo->prepare("
     SELECT COUNT(*) FROM booking
-    WHERE id_user = ? AND id_mobil = ?
-    AND status IN ('menunggu', 'dikonfirmasi', 'berlangsung', 'selesai')
+    WHERE id_user = ? AND id_mobil = ? AND status = 'selesai'
 ");
 $st->execute([$user_id, $id]);
 $eligible = $st->fetchColumn() > 0;

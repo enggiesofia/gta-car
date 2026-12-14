@@ -62,5 +62,4 @@ $_SESSION['user'] = [
     'via' => $user['daftar_via'] ?? 'manual',
     'email' => $user['email'], 'role' => $user['role'],
 ];
-flash('Login berhasil. Selamat datang!');
 redirect($user['role'] === 'admin' ? 'admin/index.php' : 'index.php');

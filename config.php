@@ -32,7 +32,7 @@ try {
     exit('Koneksi database gagal. Periksa data Supabase di config.php dan pastikan extension pdo_pgsql aktif.');
 }
 
-define('MIDTRANS_SERVER_KEY', getenv('MIDTRANS_SERVER_KEY') ?: 'SB-Mid-server-hyhnG6HtlAWKOefELo6KwiXn');
+define('MIDTRANS_SERVER_KEY', getenv('MIDTRANS_SERVER_KEY') ?: 'SB-Mid-server-HRx49_3EcmFaF9g4-3GTbejO');
 define('MIDTRANS_PRODUCTION', false);
 
 define('GOOGLE_CLIENT_ID', getenv('GOOGLE_CLIENT_ID') ?: '517842862814-c7g6b1nfhjia9o2t0ogmdf7vqof47ehd.apps.googleusercontent.com');

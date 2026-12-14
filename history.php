@@ -7,7 +7,11 @@ require_login();
 sinkron_user($pdo, $_SESSION['user']['id_user']);
 
 $st = $pdo->prepare("
-    SELECT b.*, m.nama_mobil, d.nama_driver, p.status_transaksi, p.method
+    SELECT b.*, m.nama_mobil, d.nama_driver, p.status_transaksi, p.method,
+        EXISTS (
+            SELECT 1 FROM review rv
+            WHERE rv.id_user = b.id_user AND rv.id_mobil = b.id_mobil
+        ) AS sudah_ulas
     FROM booking b
     JOIN mobil m ON m.id_mobil = b.id_mobil
     LEFT JOIN driver d ON d.id_driver = b.id_driver
@@ -61,6 +65,10 @@ require 'includes/header.php';
                     <td>
                         <?php if ($r['status'] === 'menunggu'): ?>
                             <a class="btn btn-sm btn-gold" href="payment.php?booking=<?= e($r['id_booking']) ?>">Bayar</a>
+                        <?php elseif ($r['status'] === 'selesai' && !$r['sudah_ulas']): ?>
+                            <a class="btn btn-sm btn-gold" href="review.php?id=<?= urlencode($r['id_mobil']) ?>">Tulis ulasan</a>
+                        <?php elseif ($r['status'] === 'selesai'): ?>
+                            <span class="muted">Sudah diulas</span>
                         <?php endif; ?>
                     </td>
                 </tr>

@@ -66,7 +66,7 @@ require 'includes/header.php';
 
                     <?php if ($available): ?>
                         <a href="booking.php?id=<?= urlencode($car_id) ?>&driver_id=<?= urlencode($d['id_driver']) ?>"
-                           class="btn btn-warning w-100 mt-3">
+                        class="btn btn-warning w-100 mt-3">
                             <i class="bi bi-calendar-check"></i>
                             Booking Driver
                         </a>
