@@ -57,9 +57,15 @@ if (!$user) {
 }
 
 session_regenerate_id(true);
+// Akun Google belum punya nomor HP asli ('-') -> wajib dilengkapi dulu
+$_SESSION['perlu_hp'] = in_array(trim((string)($user['no_hp_user'] ?? '')), ['', '-'], true);
 $_SESSION['user'] = [
     'id_user' => $user['id_user'], 'nama_user' => $user['nama_user'],
     'email' => $user['email'], 'role' => $user['role'],
 ];
+if ($_SESSION['perlu_hp']) {
+    flash('Satu langkah lagi: lengkapi nomor HP kamu.', 'warning');
+    redirect('lengkapi_hp.php');
+}
 flash('Login berhasil. Selamat datang!');
 redirect($user['role'] === 'admin' ? 'admin/index.php' : 'index.php');

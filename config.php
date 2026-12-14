@@ -35,8 +35,8 @@ try {
 define('MIDTRANS_SERVER_KEY', getenv('MIDTRANS_SERVER_KEY') ?: 'SB-Mid-server-hyhnG6HtlAWKOefELo6KwiXn');
 define('MIDTRANS_PRODUCTION', false);
 
-define('GOOGLE_CLIENT_ID', getenv('GOOGLE_CLIENT_ID') ?: '875879119455-235hi7v147sjd1lr5gcif8mhio7k0k54.apps.googleusercontent.com');
-define('GOOGLE_CLIENT_SECRET', getenv('GOOGLE_CLIENT_SECRET') ?: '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');
+define('GOOGLE_CLIENT_ID', getenv('GOOGLE_CLIENT_ID') ?: '517842862814-c7g6b1nfhjia9o2t0ogmdf7vqof47ehd.apps.googleusercontent.com');
+define('GOOGLE_CLIENT_SECRET', getenv('GOOGLE_CLIENT_SECRET') ?: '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');
 define('GOOGLE_REDIRECT_URI', 'http://localhost/gta_car/gta_car/google_callback.php');
 
 define('APP_URL', getenv('APP_URL') ?: '');
