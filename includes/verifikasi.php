@@ -2,8 +2,8 @@
 // Verifikasi email dengan kode OTP 6 digit. Akun baru TIDAK dibuat sebelum kode benar.
 require_once __DIR__ . '/mailer.php';
 
-const OTP_MENIT = 10;       // masa berlaku kode
-const OTP_JEDA_DETIK = 60;  // jeda minimal kirim ulang
+const OTP_MENIT = 1;       // masa berlaku kode
+const OTP_JEDA_DETIK = 30;  // jeda minimal kirim ulang
 const OTP_MAKS_SALAH = 5;   // salah input lebih dari ini -> kode hangus
 
 function pg_bool($v): bool { return $v === true || $v === 1 || $v === '1' || $v === 't' || $v === 'true'; }
