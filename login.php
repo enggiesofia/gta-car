@@ -2,7 +2,9 @@
 require_once 'config.php';
 require_once 'includes/functions.php';
 require_once 'includes/google.php';
+require_once 'includes/verifikasi.php';
 
+// Jika sudah login, arahkan sesuai role
 if (is_logged_in()) {
     if (($_SESSION['user']['role'] ?? '') === 'admin') {
         redirect('admin/index.php');
@@ -14,23 +16,43 @@ if (is_logged_in()) {
 $error = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
     verify_csrf();
 
     $email = trim($_POST['email'] ?? '');
     $password = $_POST['password'] ?? '';
 
-    $cari = $pdo->prepare("SELECT * FROM users WHERE email = ? LIMIT 1");
+    $cari = $pdo->prepare(
+        "SELECT * FROM users WHERE lower(email) = lower(?) LIMIT 1"
+    );
     $cari->execute([$email]);
     $user = $cari->fetch(PDO::FETCH_ASSOC);
 
+    // Password hash; akun lama yang masih menyimpan password polos tetap bisa masuk lalu otomatis di-hash
     $legacy = $user && password_get_info($user['password'])['algo'] === null;
     $cocok = $user && ($legacy ? hash_equals((string)$user['password'], (string)$password): password_verify((string)$password, $user['password']));
 
     if ($cocok) {
+
         if ($legacy) {
             $pdo->prepare("UPDATE users SET password = ? WHERE id_user = ?")
                 ->execute([password_hash((string)$password, PASSWORD_DEFAULT), $user['id_user']]);
         }
+
+        // Email belum terbukti milik pengguna -> wajib verifikasi kode dulu
+        if (!pg_bool($user['email_verified'] ?? false)) {
+            $kirim = otp_kirim($pdo, strtolower($user['email']), 'login');
+            if ($kirim['ok'] || $kirim['cooldown']) {
+                $_SESSION['verif_email']  = strtolower($user['email']);
+                $_SESSION['verif_tujuan'] = 'login';
+                flash('Email akunmu belum diverifikasi. ' . $kirim['pesan'], 'warning');
+                redirect('verifikasi_email.php');
+            }
+            $error = $kirim['pesan'];
+        }
+    }
+
+    if ($cocok && $error === '') {
 
         session_regenerate_id(true);
 
@@ -41,12 +63,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'role' => $user['role']
         ];
 
+        flash('Login berhasil. Selamat datang!');
+
+        // Pengalihan berdasarkan role
         if ($user['role'] === 'admin') {
             redirect('admin/index.php');
         } else {
             redirect('index.php');
         }
-    } else {
+
+    } elseif (!$cocok) {
         $error = 'Email atau password salah!';
     }
 }
@@ -57,23 +83,43 @@ require_once 'includes/header.php';
 
 <div class="card form-card">
     <div class="card-body p-4 p-md-5">
+
         <h2 class="fw-bold">Selamat datang</h2>
         <p class="muted">Masuk ke akun GTACAR kamu.</p>
 
         <?php if ($error): ?>
-            <div class="alert alert-danger"><?= e($error) ?></div>
+            <div class="alert alert-danger">
+                <?= e($error) ?>
+            </div>
         <?php endif; ?>
 
         <form method="POST" action="login.php">
+
             <?= csrf_field() ?>
 
             <label class="form-label">Email</label>
-            <input class="form-control mb-3" type="email" name="email" required>
+            <input
+                class="form-control mb-3"
+                type="email"
+                name="email"
+                required
+            >
 
             <label class="form-label">Password</label>
-            <input class="form-control mb-3" type="password" name="password" required>
+            <input
+                class="form-control mb-3"
+                type="password"
+                name="password"
+                required
+            >
 
-            <button type="submit" class="btn btn-dark w-100">Login</button>
+            <button
+                type="submit"
+                class="btn btn-dark w-100"
+            >
+                Login
+            </button>
+
         </form>
 
         <?= tombol_google() ?>
@@ -82,6 +128,7 @@ require_once 'includes/header.php';
             Belum punya akun?
             <a href="register.php">Daftar</a>
         </p>
+
     </div>
 </div>
 

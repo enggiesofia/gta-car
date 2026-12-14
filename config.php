@@ -11,8 +11,8 @@ if (session_status() === PHP_SESSION_NONE) {
 $DB_HOST = getenv('DB_HOST') ?: 'aws-1-ap-southeast-1.pooler.supabase.com';
 $DB_PORT = getenv('DB_PORT') ?: '5432';
 $DB_NAME = getenv('DB_NAME') ?: 'postgres';
-$DB_USER = getenv('DB_USER') ?: 'postgres.wyvkjbtsprpeyyzgxmvo';
-$DB_PASS = getenv('DB_PASS') ?: 'Enggieaja15.';
+$DB_USER = getenv('DB_USER') ?: 'postgres.iswgujruttzzjqadhpqc';
+$DB_PASS = getenv('DB_PASS') ?: 'Minhyung12.';
 $DB_SSL  = getenv('DB_SSLMODE') ?: 'require';
 
 try {
@@ -29,13 +29,20 @@ try {
 
 } catch (PDOException $e) {
     error_log($e->getMessage());
-    exit('Error asli: ' . $e->getMessage());
+    exit('Koneksi database gagal. Periksa data Supabase di config.php dan pastikan extension pdo_pgsql aktif.');
 }
 
-define('MIDTRANS_SERVER_KEY', getenv('MIDTRANS_SERVER_KEY') ?: 'SB-Mid-server-~57Hfx6sNvJN3vMcfMmRqhvG');
+define('MIDTRANS_SERVER_KEY', getenv('MIDTRANS_SERVER_KEY') ?: 'SB-Mid-server-hyhnG6HtlAWKOefELo6KwiXn');
 define('MIDTRANS_PRODUCTION', false);
 
-define('GOOGLE_CLIENT_ID', getenv('GOOGLE_CLIENT_ID') ?: '517842862814-c7g6b1nfhjia9o2t0ogmdf7vqof47ehd.apps.googleusercontent.com');
-define('GOOGLE_CLIENT_SECRET', getenv('GOOGLE_CLIENT_SECRET') ?: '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');
-define('GOOGLE_REDIRECT_URI', 'http://localhost/gta_car/google_callback.php');
+define('GOOGLE_CLIENT_ID', getenv('GOOGLE_CLIENT_ID') ?: '875879119455-235hi7v147sjd1lr5gcif8mhio7k0k54.apps.googleusercontent.com');
+define('GOOGLE_CLIENT_SECRET', getenv('GOOGLE_CLIENT_SECRET') ?: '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');
+define('GOOGLE_REDIRECT_URI', 'http://localhost/gta_car/gta_car/google_callback.php');
+
 define('APP_URL', getenv('APP_URL') ?: '');
+
+define('SMTP_HOST', getenv('SMTP_HOST') ?: 'smtp.gmail.com');
+define('SMTP_PORT', getenv('SMTP_PORT') ?: '587');
+define('SMTP_USER', getenv('SMTP_USER') ?: '');
+define('SMTP_PASS', getenv('SMTP_PASS') ?: '');
+define('SMTP_FROM_NAME', getenv('SMTP_FROM_NAME') ?: 'GTACAR');
