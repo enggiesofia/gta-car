@@ -1,9 +1,7 @@
 <?php
 require 'config.php';
 require 'includes/functions.php';
-
 $page_title = 'FAQ';
-
 $faq = [
     'Apa saja syarat untuk menyewa?' =>
         'Usia minimal 21 tahun, KTP, dan SIM A untuk penyewaan tanpa driver. Pastikan dokumen masih berlaku.',
@@ -18,13 +16,10 @@ $faq = [
     'Kenapa saya belum bisa memberikan ulasan?' =>
         'Ulasan hanya dapat diberikan oleh pengguna yang sudah pernah melakukan penyewaan mobil tersebut. Setiap pengguna hanya dapat memberikan satu ulasan untuk setiap mobil.',
 ];
-
 require 'includes/header.php';
 ?>
-
 <h1 class="fw-bold mb-3">Pertanyaan yang Sering Diajukan</h1>
 <p class="muted mb-4">Temukan jawaban dari beberapa pertanyaan mengenai layanan GTACAR.</p>
-
 <div class="accordion" id="faq">
     <?php $i = 0; foreach ($faq as $q => $a): $i++; ?>
         <div class="accordion-item">
@@ -46,5 +41,4 @@ require 'includes/header.php';
         </div>
     <?php endforeach; ?>
 </div>
-
 <?php require 'includes/footer.php'; ?>

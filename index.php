@@ -1,5 +1,4 @@
-<?php 
-
+<?php
 require 'config.php';
 require 'includes/functions.php';
 $page_title = 'Beranda';

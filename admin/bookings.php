@@ -1,4 +1,6 @@
-<?php require '../config.php';
+<?php 
+
+require '../config.php';
 require '../includes/functions.php';
 require_admin();
 verify_csrf();
@@ -33,20 +35,18 @@ require '../includes/header.php'; ?><h1 class="admin-title">Manajemen Booking</h
                     <td><?= e($r['tgl_pinjam']) ?> – <?= e($r['tgl_kembali']) ?></td>
                     <td><?= rupiah($r['total_harga']) ?></td>
                     <td><?= e($r['status']) ?></td>
-                   <td>
-                    <form method="post" class="d-flex gap-2 align-items-stretch">
-                        <?= csrf_field() ?>
-                        <input type="hidden" name="id_booking" value="<?= e($r['id_booking']) ?>">
-
-                        <select class="form-select form-select-sm w-auto" name="status">
-                            <?php foreach (['menunggu', 'dikonfirmasi', 'berlangsung', 'selesai', 'batal'] as $s): ?>
-                                <option <?= $r['status'] === $s ? 'selected' : '' ?>><?= $s ?></option>
-                            <?php endforeach; ?>
-                        </select>
-
-                        <button class="btn btn-sm btn-gold flex-shrink-0 text-nowrap">Simpan</button>
-                    </form>
-                </td>
+                    <td>
+                        <form method="post" class="d-flex gap-2 align-items-stretch">
+                            <?= csrf_field() ?>
+                            <input type="hidden" name="id_booking" value="<?= e($r['id_booking']) ?>">
+                            <select class="form-select form-select-sm w-auto" name="status">
+                                <?php foreach (['menunggu', 'dikonfirmasi', 'berlangsung', 'selesai', 'batal'] as $s): ?>
+                                    <option <?= $r['status'] === $s ? 'selected' : '' ?>><?= $s ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                            <button class="btn btn-sm btn-gold flex-shrink-0 text-nowrap">Simpan</button>
+                        </form>
+                    </td>
                 </tr><?php endforeach; ?></tbody>
     </table>
 </div><?php require '../includes/footer.php'; ?>

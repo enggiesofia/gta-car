@@ -30,7 +30,6 @@ try {
         } elseif ($baru !== $ulang) {
             $error = 'Konfirmasi password tidak sama.';
         } else {
-            // Lewat link email berarti pemilik email terbukti -> email ikut ditandai terverifikasi
             $pdo->prepare("UPDATE users SET password = ?, email_verified = true WHERE lower(email) = ?")
                 ->execute([password_hash($baru, PASSWORD_DEFAULT), $email]);
             $pdo->prepare("DELETE FROM reset_password WHERE email = ?")->execute([$email]);
@@ -51,18 +50,14 @@ require_once 'includes/header.php';
 
 <div class="card form-card">
     <div class="card-body p-4 p-md-5">
-
         <?php if (!$valid): ?>
-
             <h2 class="fw-bold">Link tidak berlaku</h2>
             <p class="muted">
                 Link reset password ini tidak valid atau sudah kedaluwarsa.
                 Silakan minta link yang baru.
             </p>
             <a href="lupa_password.php" class="btn btn-warning w-100">Minta link baru</a>
-
         <?php else: ?>
-
             <h2 class="fw-bold">Password baru</h2>
             <p class="muted">Buat password baru untuk akun <b><?= e($email) ?></b>.</p>
 
@@ -76,17 +71,15 @@ require_once 'includes/header.php';
 
                 <label class="form-label">Password baru</label>
                 <input type="password" class="form-control mb-3" name="password_baru"
-                       minlength="8" autocomplete="new-password" required autofocus>
+                    minlength="8" autocomplete="new-password" required autofocus>
 
                 <label class="form-label">Konfirmasi password baru</label>
                 <input type="password" class="form-control mb-3" name="password_ulang"
-                       minlength="8" autocomplete="new-password" required>
+                    minlength="8" autocomplete="new-password" required>
 
                 <button type="submit" class="btn btn-warning w-100">Simpan password</button>
             </form>
-
         <?php endif; ?>
-
     </div>
 </div>
 

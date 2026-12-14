@@ -1,7 +1,6 @@
 <?php
 
 date_default_timezone_set('Asia/Jakarta');
-
 define('MAKS_HARI', 30);
 
 if (session_status() === PHP_SESSION_NONE) {

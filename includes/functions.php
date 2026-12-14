@@ -1,20 +1,17 @@
 <?php
 if (session_status() === PHP_SESSION_NONE) session_start();
-
 if (!function_exists('e')) {
     function e(mixed $value): string
     {
         return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
     }
 }
-
 if (!function_exists('rupiah')) {
     function rupiah(mixed $value): string
     {
         return 'Rp ' . number_format((float) $value, 0, ',', '.');
     }
 }
-
 if (!function_exists('redirect')) {
     function redirect(string $url): never
     {
@@ -22,21 +19,18 @@ if (!function_exists('redirect')) {
         exit;
     }
 }
-
 if (!function_exists('is_logged_in')) {
     function is_logged_in(): bool
     {
         return isset($_SESSION['user']);
     }
 }
-
 if (!function_exists('require_login')) {
     function require_login(): void
     {
         if (!is_logged_in()) redirect('login.php');
     }
 }
-
 if (!function_exists('require_admin')) {
     function require_admin(): void
     {
@@ -47,42 +41,35 @@ if (!function_exists('require_admin')) {
         }
     }
 }
-
 if (!function_exists('flash')) {
     function flash(string $message, string $type = 'success'): void
     {
         $_SESSION['flash'] = ['message' => $message, 'type' => $type];
     }
 }
-
 if (!function_exists('show_flash')) {
     function show_flash(): void
     {
         if (empty($_SESSION['flash'])) return;
-
         $f = $_SESSION['flash'];
         unset($_SESSION['flash']);
-
         echo '<div class="alert alert-' . e($f['type']) . ' alert-dismissible fade show">'
             . e($f['message'])
             . '<button class="btn-close" data-bs-dismiss="alert"></button></div>';
     }
 }
-
 if (!function_exists('make_id')) {
     function make_id(string $prefix): string
     {
         return $prefix . date('ymdHis') . strtoupper(bin2hex(random_bytes(3)));
     }
 }
-
 if (!function_exists('csrf_token')) {
     function csrf_token(): string
     {
         return $_SESSION['csrf_token'] ??= bin2hex(random_bytes(32));
     }
 }
-
 if (!function_exists('verify_csrf')) {
     function verify_csrf(): void
     {
@@ -93,19 +80,16 @@ if (!function_exists('verify_csrf')) {
         }
     }
 }
-
 if (!function_exists('csrf_field')) {
     function csrf_field(): string
     {
         return '<input type="hidden" name="csrf_token" value="' . e(csrf_token()) . '">';
     }
 }
-
 if (!function_exists('app_base')) {
     function app_base(): string
     {
         if (defined('APP_URL') && APP_URL !== '') return rtrim(APP_URL, '/');
-
         $https = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
         $dir   = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'])), '/');
         return ($https ? 'https://' : 'http://') . $_SERVER['HTTP_HOST'] . $dir;

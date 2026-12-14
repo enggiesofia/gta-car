@@ -1,25 +1,18 @@
 <?php
 require 'config.php';
 require 'includes/functions.php';
-
 define('LOKASI_AMBIL', 'Gedung A10 Teknik Informatika, Universitas Negeri Surabaya');
-
 verify_csrf();
 require_login();
-
 $st = $pdo->prepare("SELECT * FROM mobil WHERE id_mobil = ? AND status = 'available'");
 $st->execute([$_GET['id'] ?? '']);
 $car = $st->fetch();
-
 if (!$car) {
     exit('Mobil tidak tersedia.');
 }
-
 $error = '';
-
 $driver_id = $_POST['driver_id'] ?? $_GET['driver_id'] ?? '';
 $driver = null;
-
 if ($driver_id !== '') {
     $st = $pdo->prepare("SELECT * FROM driver WHERE id_driver = ? AND status = 'available'");
     $st->execute([$driver_id]);
@@ -34,7 +27,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$error) {
     $start = $_POST['tgl_pinjam'] ?? '';
     $end = $_POST['tgl_kembali'] ?? '';
     $loc = LOKASI_AMBIL;
-
     $startDate = DateTime::createFromFormat('!Y-m-d', $start);
     $endDate = DateTime::createFromFormat('!Y-m-d', $end);
 
@@ -50,7 +42,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$error) {
         $error = 'Tanggal kembali harus setelah tanggal pinjam, dan tanggal pinjam tidak boleh sebelum hari ini.';
     } else {
         $days = (int)$startDate->diff($endDate)->days;
-
         $check = $pdo->prepare("
             SELECT COUNT(*) FROM booking
             WHERE id_mobil = ?
@@ -84,7 +75,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$error) {
                 }
 
                 $id = make_id('B');
-
                 $ins = $pdo->prepare("
                     INSERT INTO booking (
                         id_booking, id_user, id_mobil, id_driver,
@@ -102,7 +92,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$error) {
                     $total,
                     $loc
                 ]);
-
                 redirect('payment.php?booking=' . $id);
             }
         }
@@ -112,13 +101,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$error) {
 $page_title = 'Booking';
 require 'includes/header.php';
 ?>
-
 <div class="card form-card">
     <div class="card-body p-4">
         <h2 class="fw-bold">Booking <?= e($car['nama_mobil']) ?></h2>
-
         <p class="price"><?= rupiah($car['harga_perhari']) ?> / hari</p>
-
         <?php if ($driver): ?>
             <div class="alert alert-success">
                 <strong>Booking dengan Driver</strong><br>
@@ -129,16 +115,12 @@ require 'includes/header.php';
         <?php else: ?>
             <div class="alert alert-secondary">Booking tanpa driver.</div>
         <?php endif; ?>
-
         <?php if ($error): ?>
             <div class="alert alert-danger"><?= e($error) ?></div>
         <?php endif; ?>
-
         <form method="post">
             <?= csrf_field() ?>
-
             <input type="hidden" name="driver_id" value="<?= e($driver_id) ?>">
-
             <label class="form-label">Tanggal pinjam</label>
             <input
                 class="form-control mb-3"
@@ -148,7 +130,6 @@ require 'includes/header.php';
                 value="<?= e($_POST['tgl_pinjam'] ?? '') ?>"
                 required
             >
-
             <label class="form-label">Tanggal kembali</label>
             <input
                 class="form-control mb-3"
@@ -158,13 +139,10 @@ require 'includes/header.php';
                 value="<?= e($_POST['tgl_kembali'] ?? '') ?>"
                 required
             >
-
             <label class="form-label">Lokasi pengambilan</label>
             <input type="text" class="form-control mb-3" value="<?= e(LOKASI_AMBIL) ?>" readonly>
-
             <button class="btn btn-warning w-100">Lanjut ke pembayaran</button>
         </form>
     </div>
 </div>
-
 <?php require 'includes/footer.php'; ?>

@@ -1,20 +1,15 @@
 <?php
 require 'config.php';
 require 'includes/functions.php';
-
 $id = $_GET['id'] ?? '';
-
 $st = $pdo->prepare("SELECT * FROM mobil WHERE id_mobil = ? LIMIT 1");
 $st->execute([$id]);
 $c = $st->fetch();
-
 if (!$c) {
     http_response_code(404);
     exit('Mobil tidak ditemukan');
 }
-
 $image = trim((string)($c['image'] ?? ''));
-
 if ($image !== '') {
     if (strpos($image, 'uploads/') === 0 || filter_var($image, FILTER_VALIDATE_URL)) {
         $image_src = $image;
@@ -24,9 +19,7 @@ if ($image !== '') {
 } else {
     $image_src = 'https://placehold.co/1000x600?text=Car';
 }
-
 $page_title = $c['nama_mobil'];
-
 $reviewsQuery = $pdo->prepare("
     SELECT r.*, u.nama_user
     FROM review r
@@ -36,10 +29,8 @@ $reviewsQuery = $pdo->prepare("
 ");
 $reviewsQuery->execute([$c['id_mobil']]);
 $reviews = $reviewsQuery->fetchAll();
-
 require 'includes/header.php';
 ?>
-
 <div class="row g-4 align-items-start">
     <div class="col-lg-7">
         <img
@@ -50,31 +41,24 @@ require 'includes/header.php';
             onerror="this.onerror=null; this.src='https://placehold.co/1000x600?text=Car';"
         >
     </div>
-
     <div class="col-lg-5">
         <span class="badge <?= $c['status'] === 'available' ? 'text-bg-success' : 'text-bg-secondary' ?>">
             <?= e($c['status']) ?>
         </span>
-
         <h1 class="fw-bold mt-2"><?= e($c['nama_mobil']) ?></h1>
-
         <p class="muted">
             <?= e($c['brand']) ?> • <?= e($c['tahun']) ?> • <?= e($c['kategori']) ?>
         </p>
-
         <h3 class="price">
             <?= rupiah($c['harga_perhari']) ?>
             <small class="text-muted fs-6">/ hari</small>
         </h3>
-
         <hr>
-
         <div class="row">
             <div class="col-6 mb-3">Bahan bakar: <?= e($c['fuel']) ?></div>
             <div class="col-6 mb-3">Seats: <?= e($c['kursi']) ?> kursi</div>
             <div class="col-6">⚙ <?= e($c['transmisi']) ?></div>
         </div>
-
         <?php if ($c['status'] === 'available'): ?>
             <a class="btn btn-warning btn-lg w-100 mt-4" href="booking.php?id=<?= urlencode($c['id_mobil']) ?>">
                 Booking sekarang
@@ -89,10 +73,8 @@ require 'includes/header.php';
         <?php endif; ?>
     </div>
 </div>
-
 <div class="mt-5">
     <h3 class="fw-bold mb-4">Ulasan pelanggan</h3>
-
     <?php if (count($reviews) > 0): ?>
         <?php foreach ($reviews as $r): ?>
             <?php
@@ -103,13 +85,11 @@ require 'includes/header.php';
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center flex-wrap">
                         <b><?= e($r['nama_user']) ?></b>
-
                         <span class="fs-5" style="letter-spacing:2px">
                             <span class="text-warning"><?= str_repeat('★', $nilai_rating) ?></span>
                             <span style="color:#aaa"><?= str_repeat('☆', 5 - $nilai_rating) ?></span>
                         </span>
                     </div>
-
                     <p class="mb-0 mt-2"><?= e($r['komen']) ?></p>
                 </div>
             </div>
@@ -119,13 +99,5 @@ require 'includes/header.php';
             <div class="card-body muted">Belum ada ulasan untuk mobil ini.</div>
         </div>
     <?php endif; ?>
-
-    <?php if (is_logged_in()): ?>
-            <?php else: ?>
-        <div class="card border-0 mb-3">
-            <div class="card-body muted">Belum ada ulasan untuk mobil ini.</div>
-        </div>
-    <?php endif; ?>
 </div>
-
 <?php require 'includes/footer.php'; ?>

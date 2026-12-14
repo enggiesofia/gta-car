@@ -1,12 +1,9 @@
 <?php
-// Integrasi Midtrans Snap (Sandbox/Production)
-// Aktif jika Server Key sudah diisi (bukan kosong / placeholder). Kosong = mode simulasi.
 function midtrans_aktif(): bool
 {
     $k = trim((string)MIDTRANS_SERVER_KEY);
     return $k !== '' && stripos($k, 'ISI_') === false;
 }
-// Metode pembayaran yang dipilih pelanggan di halaman payment.php (kunci => tampilan + channel Snap)
 function metode_tersedia(): array
 {
     return [
@@ -20,7 +17,6 @@ function metode_tersedia(): array
 }
 function midtrans_api(): string { return MIDTRANS_PRODUCTION ? 'https://api.midtrans.com' : 'https://api.sandbox.midtrans.com'; }
 function midtrans_snap(): string { return MIDTRANS_PRODUCTION ? 'https://app.midtrans.com' : 'https://app.sandbox.midtrans.com'; }
-
 function midtrans_request(string $method, string $url, ?array $body = null): array
 {
     $ch = curl_init($url);
@@ -28,7 +24,6 @@ function midtrans_request(string $method, string $url, ?array $body = null): arr
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_CUSTOMREQUEST  => $method,
         CURLOPT_TIMEOUT        => 20,
-        // Sandbox/localhost: lewati cek sertifikat (XAMPP tanpa CA bundle). Production tetap diverifikasi.
         CURLOPT_SSL_VERIFYPEER => MIDTRANS_PRODUCTION,
         CURLOPT_SSL_VERIFYHOST => MIDTRANS_PRODUCTION ? 2 : 0,
         CURLOPT_HTTPHEADER     => ['Accept: application/json', 'Content-Type: application/json',
@@ -41,17 +36,13 @@ function midtrans_request(string $method, string $url, ?array $body = null): arr
     curl_close($ch);
     return [$code, json_decode((string)$res, true) ?: []];
 }
-
-// Buat transaksi Snap (atau pakai lagi yang masih pending). Mengembalikan baris payment, null jika gagal.
 function buat_pembayaran(PDO $pdo, array $booking, array $user, ?string $metode = null): ?array
 {
     $st = $pdo->prepare("SELECT * FROM payment WHERE id_booking=? AND status_transaksi='pending' AND gross_amount=?
         AND tgl_payment > NOW() - INTERVAL '23 hours' ORDER BY tgl_payment DESC LIMIT 1");
     $st->execute([$booking['id_booking'], $booking['total_harga']]);
     $lama = $st->fetch();
-    // Transaksi sisa simulator (tanpa redirect_url) tidak dipakai setelah Midtrans aktif
     if ($lama && (!midtrans_aktif() || ($lama['redirect_url'] && ($metode === null || ($lama['method'] ?? '') === $metode)))) return $lama;
-
     $id = make_id('P');
     $order = 'ORDER-' . $id;
     $redirect = null;
@@ -78,8 +69,6 @@ function buat_pembayaran(PDO $pdo, array $booking, array $user, ?string $metode 
     $st->execute([$id]);
     return $st->fetch();
 }
-
-// Satu-satunya tempat status pembayaran diubah dari sisi sistem
 function terapkan_status(PDO $pdo, string $idPayment, string $baru, ?string $metode = null, ?string $idTransaksi = null): void
 {
     $pdo->beginTransaction();
@@ -90,16 +79,12 @@ function terapkan_status(PDO $pdo, string $idPayment, string $baru, ?string $met
     $st = $pdo->prepare("SELECT * FROM booking WHERE id_booking=? FOR UPDATE");
     $st->execute([$p['id_booking']]);
     $b = $st->fetch();
-
     $lunas = ['settlement', 'capture'];
-    // Pembayaran yang sudah lunas tidak boleh mundur
     if (in_array($p['status_transaksi'], $lunas, true) && !in_array($baru, ['refund'], true)) { $pdo->commit(); return; }
-
     $refund = (int)$p['perlu_refund'];
     if (in_array($baru, $lunas, true)) {
         $lain = $pdo->prepare("SELECT COUNT(*) FROM payment WHERE id_booking=? AND id_payment<>? AND status_transaksi IN ('settlement','capture')");
         $lain->execute([$p['id_booking'], $idPayment]);
-        // Booking sudah batal, nominal beda, atau bayar dobel -> uang harus dikembalikan
         if ($b['status'] === 'batal' || (int)$p['gross_amount'] !== (int)$b['total_harga'] || $lain->fetchColumn() > 0) {
             $refund = 1;
         } elseif ($b['status'] === 'menunggu') {
@@ -111,7 +96,6 @@ function terapkan_status(PDO $pdo, string $idPayment, string $baru, ?string $met
         ->execute([$baru, $metode, $idTransaksi, $refund, $idPayment]);
     $pdo->commit();
 }
-
 function status_dari_midtrans(array $r): ?string
 {
     $s = $r['transaction_status'] ?? '';
@@ -119,8 +103,6 @@ function status_dari_midtrans(array $r): ?string
     if ($s === 'failure') return 'deny';
     return in_array($s, ['pending', 'settlement', 'capture', 'deny', 'cancel', 'expire', 'refund'], true) ? $s : null;
 }
-
-// Tanya status langsung ke Midtrans (penting di localhost karena webhook tidak bisa masuk)
 function sinkron_pembayaran(PDO $pdo, array $p): void
 {
     if (!midtrans_aktif() || $p['status_transaksi'] !== 'pending') return;
@@ -131,7 +113,6 @@ function sinkron_pembayaran(PDO $pdo, array $p): void
         terapkan_status($pdo, $p['id_payment'], $baru, $p['method'] ? null : ($r['payment_type'] ?? null), $r['transaction_id'] ?? null);
     }
 }
-
 function sinkron_user(PDO $pdo, string $idUser): void
 {
     if (!midtrans_aktif()) return;

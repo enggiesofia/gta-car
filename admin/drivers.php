@@ -1,4 +1,6 @@
-<?php require '../config.php';
+<?php 
+
+require '../config.php';
 require '../includes/functions.php';
 require_admin();
 verify_csrf();
