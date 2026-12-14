@@ -4,7 +4,6 @@ require_once 'includes/functions.php';
 require_once 'includes/google.php';
 require_once 'includes/verifikasi.php';
 
-// Jika sudah login, arahkan sesuai role
 if (is_logged_in()) {
     if (($_SESSION['user']['role'] ?? '') === 'admin') {
         redirect('admin/index.php');
@@ -39,7 +38,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ->execute([password_hash((string)$password, PASSWORD_DEFAULT), $user['id_user']]);
         }
 
-        // Email belum terbukti milik pengguna -> wajib verifikasi kode dulu
         if (!pg_bool($user['email_verified'] ?? false)) {
             $kirim = otp_kirim($pdo, strtolower($user['email']), 'login');
             if ($kirim['ok'] || $kirim['cooldown']) {
@@ -53,6 +51,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if ($cocok && $error === '') {
+
+        unset($_SESSION['gagal_login']); // RESET: login berhasil, hitungan salah dikosongkan
 
         session_regenerate_id(true);
 
@@ -74,6 +74,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     } elseif (!$cocok) {
         $error = 'Email atau password salah!';
+        $_SESSION['gagal_login'] = ($_SESSION['gagal_login'] ?? 0) + 1; // RESET: hitung salah password
     }
 }
 
@@ -90,6 +91,13 @@ require_once 'includes/header.php';
         <?php if ($error): ?>
             <div class="alert alert-danger">
                 <?= e($error) ?>
+            </div>
+        <?php endif; ?>
+
+        <?php if (($_SESSION['gagal_login'] ?? 0) >= 3): /* RESET: muncul setelah 3x salah */ ?>
+            <div class="alert alert-warning">
+                Sudah salah beberapa kali.
+                <a href="lupa_password.php">Reset password lewat email</a>
             </div>
         <?php endif; ?>
 
