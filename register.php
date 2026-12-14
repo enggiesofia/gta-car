@@ -68,7 +68,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
 
         } catch (PDOException $e) {
-            $error = 'Registrasi gagal. Periksa kembali data kamu.';
+            error_log('Register: ' . $e->getMessage());
+            $error = 'Registrasi gagal: ' . $e->getMessage();
         }
     }
 }
