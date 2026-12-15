@@ -269,6 +269,17 @@ html.js .car-card:hover { transform: none; }
     color: #d0dcf7;
 }
 
+.alert-warning {
+    background: rgba(194, 71, 108, .2);
+    border: 1px solid rgba(240, 180, 195, .38);
+    color: #f6c9d5;
+}
+.alert-warning a {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
 .list-group-item {
     background: transparent;
     border-color: var(--glass-border);
