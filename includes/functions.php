@@ -12,6 +12,16 @@ if (!function_exists('rupiah')) {
         return 'Rp ' . number_format((float) $value, 0, ',', '.');
     }
 }
+if (!function_exists('img_opt')) {
+    function img_opt(string $rel): string
+    {
+        $webp = preg_replace('/\.(png|jpe?g)$/i', '.webp', $rel);
+        if ($webp !== null && $webp !== $rel && is_file(__DIR__ . '/../' . $webp)) {
+            return $webp;
+        }
+        return $rel;
+    }
+}
 if (!function_exists('redirect')) {
     function redirect(string $url): never
     {

@@ -70,8 +70,10 @@ require 'includes/header.php';
         <div class="col-md-4">
             <div class="card car-card">
                 <img
-                    src="<?= e($image) ?>"
+                    src="<?= e(img_opt($image)) ?>"
                     alt="<?= e($c['nama_mobil']) ?>"
+                    loading="lazy"
+                    decoding="async"
                     onerror="this.onerror=null;this.src='https://placehold.co/800x500?text=Car';"
                 >
                 <div class="card-body">

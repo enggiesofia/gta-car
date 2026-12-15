@@ -5,9 +5,10 @@ $page_title = 'Beranda';
 $cars = $pdo->query("SELECT * FROM mobil WHERE status='available' ORDER BY id_mobil LIMIT 6")->fetchAll();
 require 'includes/header.php'; ?>
 <section class="hero mb-5">
-    <video class="hero-video" autoplay muted loop playsinline preload="metadata">
-        <source src="assets/video/hero.mp4" type="video/mp4">
-    </video>
+    <video class="hero-video" autoplay muted loop playsinline preload="none"
+        poster="assets/video/hero-poster.webp"
+        data-src="assets/video/hero.mp4" data-src-mobile="assets/video/hero-mobile.mp4"
+        aria-hidden="true" tabindex="-1"></video>
     <div class="hero-copy">
         <span class="badge text-bg-warning mb-3">PREMIUM CAR RENTAL</span>
         <h1 class="display-4 fw-bold">Jangan tunggu punya mobil impian,<br>Pinjem dulu aja!</h1>

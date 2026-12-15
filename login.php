@@ -47,7 +47,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'email' => $user['email'],
             'role' => $user['role']
         ];
-        flash('Login berhasil. Selamat datang!');
         if ($user['role'] === 'admin') {
             redirect('admin/index.php');
         } else {

@@ -31,7 +31,9 @@ require 'includes/header.php';
         <div class="col">
             <div class="card car-card h-100">
                 <img
-                    src="uploads/driver/<?= e($photo) ?>"
+                    src="<?= e(img_opt('uploads/driver/' . $photo)) ?>"
+                    loading="lazy"
+                    decoding="async"
                     alt="<?= e($d['nama_driver']) ?>"
                     style="width:100%; height:auto; aspect-ratio:1 / 1; object-fit:cover; object-position:center top;"
                     onerror="this.src='https://placehold.co/600x400?text=Driver'">

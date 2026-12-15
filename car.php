@@ -36,8 +36,10 @@ require 'includes/header.php';
         <img
             class="w-100 rounded-4"
             style="max-height:430px; object-fit:cover;"
-            src="<?= e($image_src) ?>"
+            src="<?= e(img_opt($image_src)) ?>"
             alt="<?= e($c['nama_mobil']) ?>"
+            fetchpriority="high"
+            decoding="async"
             onerror="this.onerror=null; this.src='https://placehold.co/1000x600?text=Car';"
         >
     </div>

@@ -144,3 +144,14 @@
         background: url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85') center / cover;
     }
 }
+
+.hero h1[data-no-split] {
+    animation: hero-rise .85s cubic-bezier(.16, 1, .3, 1) both;
+}
+@keyframes hero-rise {
+    from { opacity: 0; transform: translateY(26px); }
+    to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .hero h1[data-no-split] { animation: none; }
+}

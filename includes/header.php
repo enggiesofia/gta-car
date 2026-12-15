@@ -9,8 +9,13 @@ $root_prefix = $is_admin_area ? '../' : '';
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($page_title ?? 'GTACar') ?> | GTACAR</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <?php foreach (['base', 'navbar', 'components', 'hero', 'admin', 'auth', 'payment', 'footer'] as $css): ?>
+    <?php if ($css === 'admin' && !$is_admin_area) continue; ?>
     <link href="<?= $root_prefix ?>assets/<?= $css ?>.css?v=<?= @filemtime(__DIR__ . '/../assets/' . $css . '.css') ?>" rel="stylesheet">
     <?php endforeach; ?>
     <script>
