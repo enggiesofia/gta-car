@@ -5,12 +5,12 @@ $page_title = 'Daftar Mobil';
 $q = $_GET['q'] ?? '';
 $sort_options = [
     'rekomendasi' => ['Rekomendasi (rating tertinggi)', 'avg_rating DESC NULLS LAST, jumlah_review DESC, m.nama_mobil'],
-    'kursi_desc'  => ['Kapasitas terbanyak',  'm.kursi DESC, m.nama_mobil'],
+    'kursi_desc'  => ['Kapasitas terbanyak', 'm.kursi DESC, m.nama_mobil'],
     'kursi_asc'   => ['Kapasitas tersedikit', 'm.kursi ASC, m.nama_mobil'],
-    'harga_asc'   => ['Harga termurah',       'm.harga_perhari ASC, m.nama_mobil'],
-    'harga_desc'  => ['Harga termahal',       'm.harga_perhari DESC, m.nama_mobil'],
-    'tahun_desc'  => ['Tahun terbaru',        'm.tahun DESC, m.nama_mobil'],
-    'tahun_asc'   => ['Tahun terlama',        'm.tahun ASC, m.nama_mobil'],
+    'harga_asc'   => ['Harga termurah', 'm.harga_perhari ASC, m.nama_mobil'],
+    'harga_desc'  => ['Harga termahal', 'm.harga_perhari DESC, m.nama_mobil'],
+    'tahun_desc'  => ['Tahun terbaru', 'm.tahun DESC, m.nama_mobil'],
+    'tahun_asc'   => ['Tahun terlama', 'm.tahun ASC, m.nama_mobil'],
 ];
 $sort = $_GET['sort'] ?? 'rekomendasi';
 if (!isset($sort_options[$sort])) {
