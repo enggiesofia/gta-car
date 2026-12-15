@@ -21,6 +21,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = 'Semua data wajib diisi!';
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $error = 'Format email tidak valid!';
+    } elseif (($hp = normalisasi_hp($phone)) === null) {
+        $error = 'Nomor HP tidak valid. Contoh: 08123456789';
     } elseif (strlen($pass) < 8) {
         $error = 'Password minimal 8 karakter!';
     } elseif ($msg = email_mencurigakan($email)) {
@@ -36,7 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             } else {
                 $kirim = otp_kirim($pdo, $email, 'daftar', [
                     'nama'     => mb_substr($name, 0, 100),
-                    'hp'       => mb_substr($phone, 0, 30),
+                    'hp'       => $hp,
                     'password' => password_hash($pass, PASSWORD_DEFAULT),
                 ]);
                 if ($kirim['ok'] || $kirim['cooldown']) {

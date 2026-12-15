@@ -2,6 +2,8 @@
 require_once __DIR__ . '/functions.php';
 $is_admin_area = str_contains($_SERVER['SCRIPT_NAME'] ?? '', '/admin/');
 $root_prefix = $is_admin_area ? '../' : '';
+if (!defined('SKIP_DATA_CHECK')) wajib_data_lengkap(); 
+
 ?>
 <!doctype html>
 <html lang="id" data-bs-theme="dark">

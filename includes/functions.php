@@ -105,3 +105,34 @@ if (!function_exists('app_base')) {
         return ($https ? 'https://' : 'http://') . $_SERVER['HTTP_HOST'] . $dir;
     }
 }
+
+if (!function_exists('normalisasi_hp')) {
+    function normalisasi_hp(string $hp): ?string
+    {
+        $hp = (string) preg_replace('/[\s\-().]/', '', $hp);
+        if (str_starts_with($hp, '+62')) $hp = '0' . substr($hp, 3);
+        elseif (str_starts_with($hp, '62')) $hp = '0' . substr($hp, 2);
+        return preg_match('/^08\d{8,11}$/', $hp) ? $hp : null;
+    }
+}
+if (!function_exists('data_diri_lengkap')) {
+    function data_diri_lengkap(): bool
+    {
+        if (!is_logged_in()) return true;
+        $id = $_SESSION['user']['id_user'];
+        if (($_SESSION['user']['role'] ?? '') === 'admin') return true;
+        if (($_SESSION['hp_ok'] ?? null) === $id) return true;
+        global $pdo;
+        $q = $pdo->prepare("SELECT no_hp_user FROM users WHERE id_user = ?");
+        $q->execute([$id]);
+        $ok = normalisasi_hp((string) $q->fetchColumn()) !== null;
+        if ($ok) $_SESSION['hp_ok'] = $id;
+        return $ok;
+    }
+}
+if (!function_exists('wajib_data_lengkap')) {
+    function wajib_data_lengkap(): void
+    {
+        if (!data_diri_lengkap()) redirect('lengkapi_data.php');
+    }
+}
